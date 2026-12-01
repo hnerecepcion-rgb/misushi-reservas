@@ -444,7 +444,7 @@ function link(b){
 function text(b){
   const t=total(b);
   let s=`Hola ${b.nombre}, su reserva en ${S.settings.name} está confirmada.\n\nNº reserva: ${b.id}\nFecha: ${longDate(b.date)}\nHora: ${b.time}\nMesa: ${tLabel(b)}\nPersonas: ${b.adultos} adultos, ${b.ninos} niños\n`;
-  if(t!=null)s+=`Menú Nochevieja: ${b.adultos} × ${eur(ADULT)} + ${b.ninos} × ${eur(CHILD)} = ${eur(t)}\n`;
+  if(isNye(b.date))s+=`Menú Nochevieja: ${b.adultos} × ${eur(ADULT)} + ${b.ninos} × ${eur(CHILD)} = ${eur(t)}\n`;
   s+=`Estado del pago: ${PAGOS[b.pago]}\n`;
   if(t!=null){const m=money(t,paid(b));s+=`Total: ${eur(m.t)}\nSeñal 50 %: ${eur(m.sen)}\nYa pagado: ${eur(m.pd)}\nFalta por pagar: ${eur(m.falta)}\n`}else if(paid(b))s+=`Ya pagado: ${eur(paid(b))}\n`;
     s+=`\nCondiciones:\n- Para confirmar la reserva se abona el 50 %${t!=null?' ('+eur(t/2)+')':''}.\n- Cancelación y cambio del número de personas: hasta 7 días antes (como tarde el ${limitDate(b.date)}).\n\nComprobante: ${link(b)}${S.settings.phone?'\n\nContacto: '+S.settings.phone:''}`;
